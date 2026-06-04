@@ -218,56 +218,56 @@ const portfolioData = [
     id: 1,
     title: "Indian Bridal Radiance",
     category: "portrait",
-    imgUrl: "/images/indian_wedding_muhurtham.png",
+    imgUrl: "images/indian_wedding_muhurtham.png",
     meta: "Muhurtham Studio Portrait"
   },
   {
     id: 2,
     title: "Saffron Sunset Blessings",
     category: "wedding",
-    imgUrl: "/images/indian_prewedding_haldi.png",
+    imgUrl: "images/indian_prewedding_haldi.png",
     meta: "Haldi Pre-Wedding Cover"
   },
   {
     id: 3,
     title: "Traditional Seemantham Grace",
     category: "portrait",
-    imgUrl: "/images/indian_maternity_seemantham.png",
+    imgUrl: "images/indian_maternity_seemantham.png",
     meta: "Traditional South Indian Seemantham"
   },
   {
     id: 4,
     title: "Milestone Puberty Glimmer",
     category: "portrait",
-    imgUrl: "/images/indian_puberty_ceremony.png",
+    imgUrl: "images/indian_puberty_ceremony.png",
     meta: "Manjal Neerattu Vizha Portrait"
   },
   {
     id: 5,
     title: "Haldi Color Splashes",
     category: "wedding",
-    imgUrl: "/images/indian_prewedding_haldi.png",
+    imgUrl: "images/indian_prewedding_haldi.png",
     meta: "Candid Pre-Wedding Shoot"
   },
   {
     id: 6,
     title: "Divine Muhurtham Union",
     category: "wedding",
-    imgUrl: "/images/indian_wedding_muhurtham.png",
+    imgUrl: "images/indian_wedding_muhurtham.png",
     meta: "Muhurtham Garland Exchange"
   },
   {
     id: 7,
     title: "Silk Saree Maternity Aesthetics",
     category: "portrait",
-    imgUrl: "/images/indian_maternity_seemantham.png",
+    imgUrl: "images/indian_maternity_seemantham.png",
     meta: "Fine Art Motherhood Shoot"
   },
   {
     id: 8,
     title: "Festive Langa Voni Milestones",
     category: "portrait",
-    imgUrl: "/images/indian_puberty_ceremony.png",
+    imgUrl: "images/indian_puberty_ceremony.png",
     meta: "Traditional Puberty Studio Cover"
   }
 ];
@@ -279,7 +279,7 @@ const productsData = [
     title: "Muhurtham Garlands Framed Print",
     desc: "Archival print of the sacred Muhurtham garland exchange, printed on museum grade Hahnemühle paper.",
     basePrice: 89,
-    imgUrl: "/images/indian_wedding_muhurtham.png",
+    imgUrl: "images/indian_wedding_muhurtham.png",
     category: "Wedding Print"
   },
   {
@@ -287,7 +287,7 @@ const productsData = [
     title: "Saffron Haldi Joy Print",
     desc: "Vibrant print capturing the playful splashes and laughter of the traditional Haldi ritual.",
     basePrice: 75,
-    imgUrl: "/images/indian_prewedding_haldi.png",
+    imgUrl: "images/indian_prewedding_haldi.png",
     category: "Festival Print"
   },
   {
@@ -295,7 +295,7 @@ const productsData = [
     title: "Jasmine Blossom Seemantham Print",
     desc: "A stylized maternity portrait showcasing silk sarees, mehndi hands, and traditional glass bangles.",
     basePrice: 95,
-    imgUrl: "/images/indian_maternity_seemantham.png",
+    imgUrl: "images/indian_maternity_seemantham.png",
     category: "Maternity Print"
   },
   {
@@ -303,7 +303,7 @@ const productsData = [
     title: "Traditional Puberty Milestone Print",
     desc: "An elegant studio portrait capturing the puberty transition, ethnic jewelry, and langa voni attire.",
     basePrice: 110,
-    imgUrl: "/images/indian_puberty_ceremony.png",
+    imgUrl: "images/indian_puberty_ceremony.png",
     category: "Milestone Print"
   }
 ];

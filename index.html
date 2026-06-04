@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ultimate Ragu Studio | Premium Photography & Custom Prints Shop</title>
+    <meta name="description" content="Capture your life's most precious moments with Ultimate Ragu Studio. Professional portrait, wedding, commercial, and landscape photography. Order custom museum-quality framing & prints online." />
+    <!-- Link CSS directly, Vite handles importing and bundling -->
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- HEADER & NAVIGATION -->
+    <header id="main-header">
+      <div class="container navbar">
+        <a href="#hero" class="logo-area" id="home-link">
+          <img src="/images/logo.png" alt="Ragu Ultimate Studio" class="logo-image" />
+        </a>
+        
+        <nav>
+          <ul class="nav-menu" id="nav-menu">
+            <li><a href="#hero" class="nav-link active" id="nav-link-home">Home</a></li>
+            <li><a href="#portfolio" class="nav-link" id="nav-link-portfolio">Gallery</a></li>
+            <li><a href="#services" class="nav-link" id="nav-link-services">Services</a></li>
+            <li><a href="#shop" class="nav-link" id="nav-link-shop">Prints Shop</a></li>
+            <li><a href="#about" class="nav-link" id="nav-link-about">About</a></li>
+            <li><a href="#contact" class="nav-link" id="nav-link-contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="btn-cart" id="open-cart-btn" aria-label="Open shopping cart">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span class="cart-badge" id="cart-badge-count">0</span>
+          </button>
+          <a href="#booking-section" class="btn btn-primary" id="cta-book-nav">Book Session</a>
+          <button class="menu-toggle" id="menu-toggle-btn" aria-label="Toggle navigation menu">
+            &#9776;
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- SLIDE-OUT CART PANEL -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <aside class="cart-sidebar" id="cart-sidebar">
+      <div class="cart-header">
+        <h2 class="cart-title">Your Cart</h2>
+        <button class="cart-close" id="close-cart-btn" aria-label="Close shopping cart">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="cart-items" id="cart-items-container">
+        <!-- Rendered dynamically in JS -->
+        <div class="cart-empty-msg" id="cart-empty-msg">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <p>Your cart is empty.</p>
+        </div>
+      </div>
+      <div class="cart-footer" id="cart-footer">
+        <button class="btn btn-primary cart-checkout-btn" id="cart-checkout-btn">Request Inquiry Quote</button>
+      </div>
+    </aside>
+
+    <!-- HERO SECTION WITH SLIDER (INDIAN SERVICES SHOWCASE) -->
+    <section id="hero">
+      <div class="hero-slider" id="hero-slider">
+        
+        <!-- Slide 1: Wedding & Muhurtham -->
+        <div class="slide active">
+          <div class="slide-bg" style="background-image: url('/images/indian_wedding_muhurtham.png');"></div>
+          <div class="container hero-content">
+            <span class="hero-label">Sacred Unions</span>
+            <h1 class="hero-title"><span class="indian-text-gradient">Wedding & Muhurtham</span></h1>
+            <p class="hero-desc">We capture the sacred bonds of traditional Indian weddings with cinematic depth, vivid color, and authentic candid photography. From Erode to all over India.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary home-filter-btn" data-portfolio-filter="wedding">Explore Weddings</button>
+              <a href="#booking-section" class="btn btn-secondary">Book Session</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2: Haldi & Pre-Wedding -->
+        <div class="slide">
+          <div class="slide-bg" style="background-image: url('/images/indian_prewedding_haldi.png');"></div>
+          <div class="container hero-content">
+            <span class="hero-label">Color Festivals</span>
+            <h1 class="hero-title"><span class="indian-text-gradient">Haldi & Pre-Wedding</span></h1>
+            <p class="hero-desc">Capturing the vibrant joy, color splashes, and emotional laughter of your pre-wedding celebrations, Haldi, and Sangeet rituals.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary home-filter-btn" data-portfolio-filter="wedding">Explore Pre-Weddings</button>
+              <a href="#booking-section" class="btn btn-secondary">Book Session</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3: Maternity & Seemantham -->
+        <div class="slide">
+          <div class="slide-bg" style="background-image: url('/images/indian_maternity_seemantham.png');"></div>
+          <div class="container hero-content">
+            <span class="hero-label">New Beginnings</span>
+            <h1 class="hero-title"><span class="indian-text-gradient">Maternity & Seemantham</span></h1>
+            <p class="hero-desc">Capture the grace of motherhood. Gentle, artistic portraiture celebrating your traditional Seemantham (baby shower) ceremonies and family beginnings.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary home-filter-btn" data-portfolio-filter="portrait">Explore Maternity</button>
+              <a href="#booking-section" class="btn btn-secondary">Book Session</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 4: Puberty & Milestones -->
+        <div class="slide">
+          <div class="slide-bg" style="background-image: url('/images/indian_puberty_ceremony.png');"></div>
+          <div class="container hero-content">
+            <span class="hero-label">Heritage Milestones</span>
+            <h1 class="hero-title"><span class="indian-text-gradient">Puberty & Milestones</span></h1>
+            <p class="hero-desc">Dignified cultural portraiture celebrating adolescent milestones, including traditional half-saree puberty ceremonies (Manjal Neerattu Vizha).</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary home-filter-btn" data-portfolio-filter="portrait">Explore Portraits</button>
+              <a href="#booking-section" class="btn btn-secondary">Book Session</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 5: LED Wall & TV Displays -->
+        <div class="slide">
+          <div class="slide-bg" style="background-image: url('/images/led_wall_event.png');"></div>
+          <div class="container hero-content">
+            <span class="hero-label">Stage Presentations</span>
+            <h1 class="hero-title"><span class="indian-text-gradient">LED Wall & TV Displays</span></h1>
+            <p class="hero-desc">Premium high-resolution P2.5 LED wall screens and support TVs for grand stages, weddings, corporate events, and live feeds.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary home-services-scroll-btn">Explore LED Screens</button>
+              <a href="#booking-section" class="btn btn-secondary">Book Session</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 6: Live Streaming & Broadcasts -->
+        <div class="slide">
+          <div class="slide-bg" style="background-image: url('/images/about2.jpg');"></div>
+          <div class="container hero-content">
+            <span class="hero-label">Global Broadcasts</span>
+            <h1 class="hero-title"><span class="indian-text-gradient">Live Streaming & Broadcasts</span></h1>
+            <p class="hero-desc">Simulcast your traditional rituals online to YouTube, Facebook, and Instagram. High-quality cellular bonding backups for stable feeds.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary home-services-scroll-btn">Explore Streaming</button>
+              <a href="#booking-section" class="btn btn-secondary">Book Session</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Slider navigation arrows -->
+      <div class="slider-controls">
+        <button class="slider-btn" id="prev-slide-btn" aria-label="Previous image">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button class="slider-btn" id="next-slide-btn" aria-label="Next image">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="slider-progress">
+        <div class="progress-bar" id="slider-progress-bar"></div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO SECTION -->
+    <section id="portfolio">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Visual Narrative</span>
+          <h2 class="section-title">Our Gallery</h2>
+          <p class="section-desc">A curated collection of studio highlights across commercial fashion, cinematic wedding coverages, and fine art portraits.</p>
+        </div>
+
+        <div class="portfolio-filters" id="portfolio-filters">
+          <button class="filter-btn active" data-filter="all">All Work</button>
+          <button class="filter-btn" data-filter="portrait">Portrait</button>
+          <button class="filter-btn" data-filter="wedding">Wedding</button>
+          <button class="filter-btn" data-filter="fashion">Fashion</button>
+          <button class="filter-btn" data-filter="nature">Landscape</button>
+        </div>
+
+        <div class="portfolio-grid" id="portfolio-grid">
+          <!-- Dynamic Items inserted by JS with lightbox capability -->
+        </div>
+      </div>
+    </section>
+
+    <!-- LIGHTBOX MODAL -->
+    <div class="lightbox" id="lightbox">
+      <button class="lightbox-close" id="close-lightbox-btn" aria-label="Close image preview">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <button class="lightbox-nav lightbox-prev" id="prev-lightbox-btn" aria-label="Previous image">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <div class="lightbox-content">
+        <img src="" alt="" class="lightbox-img" id="lightbox-img" />
+        <div class="lightbox-info">
+          <p class="lightbox-caption" id="lightbox-caption">Image Title</p>
+          <p class="lightbox-meta" id="lightbox-meta">Category</p>
+        </div>
+      </div>
+      <button class="lightbox-nav lightbox-next" id="next-lightbox-btn" aria-label="Next image">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <!-- SERVICES & PRICING -->
+    <section id="services">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Packages & Coverages</span>
+          <h2 class="section-title">Our Services</h2>
+          <p class="section-desc">Custom sessions tailored to your needs. All sessions include digital copies and professional post-processing.</p>
+        </div>
+
+        <div class="services-grid">
+          
+          <!-- Mixing Unit Card -->
+          <div class="service-card glass">
+            <div class="service-icon-box">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 10h16M4 14h16M9 6v8M15 10v8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="service-name">Mixing Unit</h3>
+            <ul class="service-features">
+              <li>
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                Multi-camera Video Switcher (4 Inputs)
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                Professional Audio Mixing Board
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                Technical Operator & Director Included
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                Full Video/Audio Synchronization
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                Raw Digital Master Recording
+              </li>
+            </ul>
+            <button class="btn btn-secondary service-btn" data-booking-service="mixing">Select Package</button>
+          </div>
+
+          <!-- LED Wall & TV Card -->
+          <div class="service-card glass" style="border-color: rgba(0, 240, 255, 0.25);">
+            <div class="service-icon-box" style="background: rgba(0, 240, 255, 0.1); color: var(--accent-primary);">
+              <svg viewBox="0 0 24 24">
+                <rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2" fill="none"/>
+                <path d="M12 17v4M8 21h8" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </div>
+            <h3 class="service-name">LED Wall & TV</h3>
+            <ul class="service-features">
+              <li>
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                High-Resolution LED Wall Panels (P2.5)
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                55" & 75" LED Support TVs
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                Heavy-Duty Support Truss & Stands
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                On-site Installation & Configuration
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                Live Video Feed Synchronization
+              </li>
+            </ul>
+            <button class="btn btn-primary service-btn" data-booking-service="led">Select Package</button>
+          </div>
+
+          <!-- Live Streaming Card -->
+          <div class="service-card glass">
+            <div class="service-icon-box">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="2" stroke="currentColor" stroke-width="2" fill="none"/>
+                <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14" stroke="currentColor" stroke-width="2" fill="none"/>
+              </svg>
+            </div>
+            <h3 class="service-name">Live Streaming</h3>
+            <ul class="service-features">
+              <li>
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                Simulcast (YouTube, Facebook, Instagram)
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                High Quality RTMP/SRT Protocols
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                Bonded Cellular Internet Backups
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                Custom Live Chat Graphics & Overlays
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                Post-Stream Archive and Analytics
+              </li>
+            </ul>
+            <button class="btn btn-secondary service-btn" data-booking-service="livestream">Select Package</button>
+          </div>
+          <!-- Photoshoot Card -->
+          <div class="service-card glass" style="border-color: rgba(0, 240, 255, 0.25);">
+            <div class="service-icon-box" style="background: rgba(0, 240, 255, 0.1); color: var(--accent-primary);">
+              <svg viewBox="0 0 24 24">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="13" r="4" stroke="currentColor" stroke-width="2" fill="none"/>
+              </svg>
+            </div>
+            <h3 class="service-name">Photoshoot</h3>
+            <ul class="service-features">
+              <li>
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                <strong>Wedding Photoshoot:</strong> Full day event and ceremony coverage, signature cinematic edits, fine art album.
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                <strong>Pregnancy Photoshoot:</strong> Dedicated studio or location session, professional lighting, family group portraits.
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                <strong>Child Photoshoot:</strong> Playful session, custom themed background, toys and props provided.
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                <strong>Puberty Photoshoot:</strong> Custom portraits celebrating adolescent milestones, creative styling, family portraits.
+              </li>
+            </ul>
+            <button class="btn btn-primary service-btn" data-booking-service="photoshoot">Select Package</button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE BOOKING SCHEDULER WIZARD -->
+    <section id="booking-section">
+      <div class="container booking-container">
+        <div class="glass booking-wizard">
+          <div class="section-header" style="margin-bottom: 2.5rem;">
+            <span class="section-subtitle">Real-time Scheduler</span>
+            <h2 class="section-title" style="font-size: 2rem;">Book Your Custom Session</h2>
+            <p class="section-desc" style="font-size: 0.95rem;">Lock in your dates instantly. Select your package, select an available date, and complete booking.</p>
+          </div>
+
+          <!-- Wizard Progress Steps -->
+          <div class="wizard-progress">
+            <div class="progress-line" id="wizard-progress-line"></div>
+            
+            <div class="progress-step active" id="p-step-1">
+              <span class="step-num">1</span>
+              <span class="step-label">Package</span>
+            </div>
+            
+            <div class="progress-step" id="p-step-2">
+              <span class="step-num">2</span>
+              <span class="step-label">Schedule</span>
+            </div>
+            
+            <div class="progress-step" id="p-step-3">
+              <span class="step-num">3</span>
+              <span class="step-label">Details</span>
+            </div>
+            
+            <div class="progress-step" id="p-step-4">
+              <span class="step-num">4</span>
+              <span class="step-label">Summary</span>
+            </div>
+          </div>
+
+          <!-- Wizard Forms -->
+          <div class="wizard-steps">
+            
+            <!-- STEP 1: SELECT PACKAGE -->
+            <div class="wizard-step active" id="step-1-content">
+              <h3 style="font-size: 1.25rem; margin-bottom: 1.5rem; text-align: left;">Choose Service Package</h3>
+              <div class="package-select-grid">
+                <div class="package-option selected" data-package="wedding_photoshoot">
+                  <svg class="package-opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                    <circle cx="12" cy="13" r="4"/>
+                  </svg>
+                  <h4 class="package-opt-name">Wedding Photoshoot</h4>
+                </div>
+                <div class="package-option" data-package="pregnancy_photoshoot">
+                  <svg class="package-opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                  <h4 class="package-opt-name">Pregnancy Photoshoot</h4>
+                </div>
+                <div class="package-option" data-package="child_photoshoot">
+                  <svg class="package-opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                  </svg>
+                  <h4 class="package-opt-name">Child Photoshoot</h4>
+                </div>
+                <div class="package-option" data-package="puberty_photoshoot">
+                  <svg class="package-opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="8" x2="12" y2="12"/>
+                    <line x1="12" y1="16" x2="12.01" y2="16"/>
+                  </svg>
+                  <h4 class="package-opt-name">Puberty Photoshoot</h4>
+                </div>
+
+                <div class="package-option" data-package="led">
+                  <svg class="package-opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="3" width="20" height="14" rx="2"/>
+                    <line x1="8" y1="21" x2="16" y2="21"/>
+                    <line x1="12" y1="17" x2="12" y2="21"/>
+                  </svg>
+                  <h4 class="package-opt-name">LED Wall & TV Display</h4>
+                </div>
+                <div class="package-option" data-package="livestream">
+                  <svg class="package-opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="2"/>
+                    <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/>
+                  </svg>
+                  <h4 class="package-opt-name">Live Streaming</h4>
+                </div>
+                <div class="package-option" data-package="mixing">
+                  <svg class="package-opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="4" y1="9" x2="20" y2="9"/>
+                    <line x1="4" y1="15" x2="20" y2="15"/>
+                    <line x1="10" y1="3" x2="10" y2="21"/>
+                    <line x1="14" y1="3" x2="14" y2="21"/>
+                  </svg>
+                  <h4 class="package-opt-name">Mixing Unit Setup</h4>
+                </div>
+              </div>
+              <div class="wizard-actions" style="justify-content: flex-end;">
+                <button class="btn btn-primary" id="step1-next-btn">Next Step</button>
+              </div>
+            </div>
+
+            <!-- STEP 2: SELECT DATE & TIME -->
+            <div class="wizard-step" id="step-2-content">
+              <h3 style="font-size: 1.25rem; margin-bottom: 1.5rem; text-align: left;">Select Date & Preferred Time Range</h3>
+              <div class="datetime-grid">
+                <div class="calendar-widget">
+                  <div class="calendar-header">
+                    <button class="calendar-nav-btn" id="prev-month-btn" type="button" aria-label="Previous month">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6" /></svg>
+                    </button>
+                    <span class="calendar-month" id="calendar-month-name">June 2026</span>
+                    <button class="calendar-nav-btn" id="next-month-btn" type="button" aria-label="Next month">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6" /></svg>
+                    </button>
+                  </div>
+                  <div class="calendar-grid" id="calendar-days-grid">
+                    <!-- Loaded dynamically via JS -->
+                  </div>
+                </div>
+
+                <div class="slots-widget">
+                  <h4 class="slots-title">Select Preferred Time (From - To)</h4>
+                  <div class="time-slots" id="time-slots-container">
+                    <!-- Slots loaded dynamically based on day selected -->
+                  </div>
+                </div>
+              </div>
+              <div class="wizard-actions">
+                <button class="btn btn-secondary" id="step2-prev-btn">Back</button>
+                <button class="btn btn-primary" id="step2-next-btn">Next Step</button>
+              </div>
+            </div>
+
+            <!-- STEP 3: DETAILS FORM -->
+            <div class="wizard-step" id="step-3-content">
+              <h3 style="font-size: 1.25rem; margin-bottom: 1.5rem; text-align: left;">Contact Details</h3>
+              <form class="info-form" id="booking-info-form">
+                <div class="form-group">
+                  <label class="form-label" for="booking-name">Full Name *</label>
+                  <input type="text" id="booking-name" class="form-input" placeholder="e.g. Emily Watson" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="booking-email">Email Address *</label>
+                  <input type="email" id="booking-email" class="form-input" placeholder="e.g. emily@gmail.com" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="booking-phone">Phone Number *</label>
+                  <input type="tel" id="booking-phone" class="form-input" placeholder="e.g. +1 (555) 019-2834" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="booking-location">Preferred Location</label>
+                  <input type="text" id="booking-location" class="form-input" placeholder="e.g. Studio or Outdoor Location" />
+                </div>
+                <div class="form-group full-width">
+                  <label class="form-label" for="booking-notes">Special Requests / Ideas</label>
+                  <textarea id="booking-notes" class="form-input" placeholder="Tell us about your creative goals, styling choices, etc."></textarea>
+                </div>
+              </form>
+              <div class="wizard-actions">
+                <button class="btn btn-secondary" id="step3-prev-btn">Back</button>
+                <button class="btn btn-primary" id="step3-next-btn">Verify Booking</button>
+              </div>
+            </div>
+
+            <!-- STEP 4: SUMMARY & COMPLETE -->
+            <div class="wizard-step" id="step-4-content">
+              <h3 style="font-size: 1.25rem; margin-bottom: 1.5rem; text-align: left;">Confirm Booking Session</h3>
+              <div class="summary-card">
+                <div class="summary-details">
+                  <div class="summary-item">
+                    <span class="summary-item-label">Package Name</span>
+                    <span class="summary-item-val" id="sum-pkg-name">Fine Art Portrait</span>
+                  </div>
+                  <div class="summary-item">
+                    <span class="summary-item-label">Client Name</span>
+                    <span class="summary-item-val" id="sum-client-name">Emily Watson</span>
+                  </div>
+                  <div class="summary-item">
+                    <span class="summary-item-label">Scheduled Date</span>
+                    <span class="summary-item-val" id="sum-date">June 15, 2026</span>
+                  </div>
+                  <div class="summary-item">
+                    <span class="summary-item-label">Time Slot</span>
+                    <span class="summary-item-val" id="sum-time">10:00 AM - 11:30 AM</span>
+                  </div>
+                  <div class="summary-divider"></div>
+                  <div class="summary-item">
+                    <span class="summary-item-label">Email</span>
+                    <span class="summary-item-val" id="sum-email">emily@gmail.com</span>
+                  </div>
+                  <div class="summary-item">
+                    <span class="summary-item-label">Phone</span>
+                    <span class="summary-item-val" id="sum-phone">+1 (555) 019-2834</span>
+                  </div>
+
+                </div>
+              </div>
+              <div class="wizard-actions">
+                <button class="btn btn-secondary" id="step4-prev-btn">Modify Details</button>
+                <button class="btn btn-primary" id="booking-submit-btn">Complete Reservation</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINE ART PRINTS & FRAMING STORE -->
+    <section id="shop">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Museum Grade Prints</span>
+          <h2 class="section-title">Fine Art Print Store</h2>
+          <p class="section-desc">Purchase signed high-resolution visual prints from our studio galleries. Choose professional frames and custom sizes.</p>
+        </div>
+
+        <div class="shop-grid" id="shop-grid">
+          <!-- Dynamic Products loaded by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-text">
+          <span class="section-subtitle">Who We Are</span>
+          <h2 class="section-title" style="text-align: left; margin-bottom: 2rem;">About Ultimate Ragu</h2>
+          <p class="about-tagline">Capturing life's most memorable moments with creativity and professionalism.</p>
+          <p class="about-p" style="margin-bottom: 1rem;">With over 25 years of experience in photography and videography, Ultimate Ragu has been dedicated to capturing life's most memorable moments with creativity and professionalism. We specialize in high-quality photography, cinematic videography, and professional editing services.</p>
+          <p class="about-p" style="margin-bottom: 1rem;">Our expertise includes both online and offline photo and video editing, ensuring every project is delivered with exceptional quality and attention to detail. From weddings and special events to portraits and commercial shoots, we are committed to turning your precious memories into lasting treasures.</p>
+          <p class="about-p" style="margin-bottom: 2rem;">At Ultimate Ragu, we combine experience, technology, and passion to provide our clients with outstanding visual storytelling and reliable service.</p>
+          <div class="about-stats">
+            <div class="stat-item">
+              <span class="stat-num">25+</span>
+              <span class="stat-label">Years Exp</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">2,500+</span>
+              <span class="stat-label">Projects Shot</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">100%</span>
+              <span class="stat-label">Quality Focus</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-images">
+          <div class="about-img-frame about-img-1">
+            <img src="/images/about1.jpg" alt="Photographer setting up lighting grid" />
+          </div>
+          <div class="about-img-frame about-img-2">
+            <img src="/images/ragu_founder.jpg" alt="Ragu, Founder & Lead Photographer of Ultimate Ragu Studio" />
+          </div>
+          <div class="about-img-decoration"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT, FAQ, AND INTERACTIVE MOCK MAP -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Get In Touch</span>
+          <h2 class="section-title">Connect With The Studio</h2>
+          <p class="section-desc">Reach out for custom business quotes, commercial packages, print commissions, or special inquiries.</p>
+        </div>
+
+        <div class="contact-grid">
+          
+          <!-- Column 1: Info and Mock Map -->
+          <div class="contact-info-block">
+            
+            <div class="contact-details">
+              
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-10 10c0 5.25 10 12 10 12s10-6.75 10-12A10 10 0 0 0 12 2zm0 13a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+                </div>
+                <div>
+                  <h3 class="contact-item-title">Location Address</h3>
+                  <p class="contact-item-text">Erode, Tamil Nadu, India</p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
+                </div>
+                <div>
+                  <h3 class="contact-item-title">General Contact</h3>
+                  <p class="contact-item-text">ragu.ultimate@gmail.com<br>+91 97500 55501</p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
+                </div>
+                <div>
+                  <h3 class="contact-item-title">Studio Hours</h3>
+                  <p class="contact-item-text">Open 24 Hours / 7 Days a Week<br>Monday – Sunday</p>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Styled Map widget -->
+            <div class="mock-map">
+              <div class="mock-map-bg"></div>
+              <div class="map-marker">
+                <div class="marker-pin"></div>
+                <div class="marker-pulse"></div>
+                <div class="map-popup">Ultimate Ragu Studio</div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Column 2: Form & FAQs -->
+          <div class="glass contact-form-block">
+            <h3 style="font-size: 1.25rem; margin-bottom: 1.5rem; font-family: var(--font-heading);">Send a Message</h3>
+            
+            <form class="contact-form" id="studio-contact-form">
+              <div class="form-group">
+                <label class="form-label" for="contact-name">Name *</label>
+                <input type="text" id="contact-name" class="form-input" placeholder="Your name" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contact-email">Email *</label>
+                <input type="email" id="contact-email" class="form-input" placeholder="Your email address" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contact-subject">Inquiry Type</label>
+                <select id="contact-subject" class="form-input" style="background: rgba(0,0,0,0.4); cursor: pointer;">
+                  <option value="general">General Inquiry</option>
+                  <option value="commercial">Commercial Collaboration</option>
+                  <option value="event">Corporate/Event Coverage</option>
+                  <option value="prints">Custom Print Commissions</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contact-message">Message *</label>
+                <textarea id="contact-message" class="form-input" placeholder="Your message detailed here..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+          </div>
+
+        </div>
+
+        <!-- ACCORDION FAQ MODULE -->
+        <div style="margin-top: 5rem; text-align: left;">
+          <h3 style="font-size: 1.75rem; margin-bottom: 2rem; text-align: center; font-family: var(--font-heading);">Frequently Asked Questions</h3>
+          
+          <div class="faq-section" style="max-width: 800px; margin: 0 auto;">
+            
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>What should I wear for my portrait session?</span>
+                <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9" /></svg>
+              </div>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  We recommend sticking to solid, neutral colors (earth tones, charcoal, blacks, soft whites) to ensure focus remains on your face. Avoid heavy patterns or large brand logos. Once booked, we send you a detailed wardrobe and preparation guide.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>How long does it take to receive edited photos?</span>
+                <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9" /></svg>
+              </div>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  Fine art portrait and fashion sessions are delivered within 10 to 14 business days via a secure online gallery. Wedding packages take 4 to 6 weeks for standard delivery of signature edits.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>Do you print locally or ship prints?</span>
+                <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9" /></svg>
+              </div>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  We process all prints on archival museum-grade papers (Hahnemühle Photo Rag) directly in-studio. Orders are packaged carefully and shipped globally with trackable couriers. Custom framing orders include protective double glass.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>What is your cancellation policy?</span>
+                <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9" /></svg>
+              </div>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  Reservations lock in your photographer and space. Portrait and fashion sessions can be rescheduled up to 72 hours before the session. Cancellations within 72 hours may require special coordination for rescheduling.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container footer-grid">
+        
+        <div>
+          <a href="#hero" class="logo-area">
+            <img src="/images/logo.png" alt="Ragu Ultimate Studio" class="logo-image" />
+          </a>
+          <p class="footer-about-text">Luxury studio photography and custom fine art prints tailored to visual perfection.</p>
+          <div class="footer-socials">
+            <a href="https://instagram.com" class="social-link" target="_blank" aria-label="Instagram">
+              <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37zM17.5 6.5h.01" /></svg>
+            </a>
+            <a href="https://facebook.com" class="social-link" target="_blank" aria-label="Facebook">
+              <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg>
+            </a>
+            <a href="https://pinterest.com" class="social-link" target="_blank" aria-label="Pinterest">
+              <svg viewBox="0 0 24 24"><path d="M8 22c-.5 0-.5-.5-.5-.5.5-2.5 1-4.5 1.5-6.5C8 13.5 7.5 11 9 9.5c1 0 2 2 1.5 3.5C9.5 16 12 18 14 16c2-2 3-5 2-8-1-4-5-5-8-4-3.5 1-5.5 3.5-5.5 7 0 1.5.5 3 1.5 3.5.2 0 .2-.2.2-.4s-.2-.8-.2-1.2C3 11 3.5 9 5 8c2.5-1.5 6-.5 6.5 3 0 2-1 3.5-2 3.5-.5 0-1-.3-.8-.8l.8-2.7c0-.5-.5-.8-1-.5l-.7 2.2" /></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Studio Site</h4>
+          <ul class="footer-links">
+            <li><a href="#hero">Home Slider</a></li>
+            <li><a href="#portfolio">Featured Work</a></li>
+            <li><a href="#services">Packages</a></li>
+            <li><a href="#shop">Prints Store</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Information</h4>
+          <ul class="footer-links">
+            <li><a href="#about">About Our Vision</a></li>
+            <li><a href="#booking-section">Booking Scheduler</a></li>
+            <li><a href="#contact">Contact & Map</a></li>
+            <li><a href="#contact">FAQ Section</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Policies</h4>
+          <ul class="footer-links">
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Refund & Returns</a></li>
+            <li><a href="#">Shipping Rates</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="container footer-bottom">
+        <p>&copy; 2026 Ultimate Ragu Studio LLC. All rights reserved.</p>
+        <p>Designed with visual integrity.</p>
+      </div>
+    </footer>
+
+    <!-- DYNAMIC OVERLAYS FOR SUCCESS FEEDBACK -->
+    <!-- Booking Success Modal -->
+    <div class="modal-overlay" id="booking-success-modal">
+      <div class="modal-box glass">
+        <div class="modal-success-icon">
+          <svg viewBox="0 0 24 24">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </div>
+        <h3 class="modal-title">Inquiry Sent</h3>
+        <p class="modal-desc" id="booking-success-message">Your booking inquiry has been emailed. To get an instant response, you can also send this inquiry directly to our WhatsApp.</p>
+        <div style="display: flex; flex-direction: column; gap: 0.75rem; width: 100%;">
+          <a href="#" target="_blank" class="btn btn-primary" id="booking-whatsapp-btn" style="background: #25D366; color: #000; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16" style="margin-right: 0.25rem;">
+              <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.93a7.904 7.904 0 0 0 1.04 3.96l-1.151 4.21 4.3-.1.153.08a7.86 7.86 0 0 0 3.79 1.1c4.368 0 7.928-3.56 7.93-7.93a7.882 7.882 0 0 0-2.33-5.694zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.69-4.98c-.204-.103-1.207-.596-1.394-.664-.188-.069-.324-.103-.46.103-.136.206-.527.662-.646.793-.119.13-.239.147-.442.045-.203-.102-.857-.315-1.634-1.008-.604-.539-1.013-1.205-1.13-1.406-.118-.203-.012-.313.089-.414.092-.092.203-.238.304-.356.102-.119.136-.203.204-.34.068-.135.034-.253-.017-.355-.05-.102-.46-1.109-.63-1.519-.166-.399-.333-.344-.46-.351-.127-.008-.273-.01-.418-.01a.877.877 0 0 0-.635.297c-.22.239-.84.822-.84 2.008 0 1.185.86 2.33 1.039 2.507.18.177 1.69 2.581 4.092 3.618.57.247 1.016.395 1.36.505.57.18 1.089.155 1.5.093.46-.068 1.207-.493 1.378-.966.173-.473.173-.878.121-.967-.052-.089-.193-.136-.397-.24z"/>
+            </svg>
+            Send WhatsApp
+          </a>
+          <button class="btn btn-secondary" id="booking-success-close-btn" style="width: 100%;">Close Panel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Purchase Success Modal -->
+    <div class="modal-overlay" id="purchase-success-modal">
+      <div class="modal-box glass">
+        <div class="modal-success-icon">
+          <svg viewBox="0 0 24 24">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </div>
+        <h3 class="modal-title">Inquiry Sent</h3>
+        <p class="modal-desc" id="purchase-success-message">Your custom prints request has been emailed. To get an instant response, you can also send this inquiry directly to our WhatsApp.</p>
+        <div style="display: flex; flex-direction: column; gap: 0.75rem; width: 100%;">
+          <a href="#" target="_blank" class="btn btn-primary" id="purchase-whatsapp-btn" style="background: #25D366; color: #000; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16" style="margin-right: 0.25rem;">
+              <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.93a7.904 7.904 0 0 0 1.04 3.96l-1.151 4.21 4.3-.1.153.08a7.86 7.86 0 0 0 3.79 1.1c4.368 0 7.928-3.56 7.93-7.93a7.882 7.882 0 0 0-2.33-5.694zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.69-4.98c-.204-.103-1.207-.596-1.394-.664-.188-.069-.324-.103-.46.103-.136.206-.527.662-.646.793-.119.13-.239.147-.442.045-.203-.102-.857-.315-1.634-1.008-.604-.539-1.013-1.205-1.13-1.406-.118-.203-.012-.313.089-.414.092-.092.203-.238.304-.356.102-.119.136-.203.204-.34.068-.135.034-.253-.017-.355-.05-.102-.46-1.109-.63-1.519-.166-.399-.333-.344-.46-.351-.127-.008-.273-.01-.418-.01a.877.877 0 0 0-.635.297c-.22.239-.84.822-.84 2.008 0 1.185.86 2.33 1.039 2.507.18.177 1.69 2.581 4.092 3.618.57.247 1.016.395 1.36.505.57.18 1.089.155 1.5.093.46-.068 1.207-.493 1.378-.966.173-.473.173-.878.121-.967-.052-.089-.193-.136-.397-.24z"/>
+            </svg>
+            Send WhatsApp
+          </a>
+          <button class="btn btn-secondary" id="purchase-success-close-btn" style="width: 100%;">Return To Shop</button>
+        </div>
+      </div>
+
+    <!-- Toast Notification -->
+    <div class="notification" id="toast-notification">
+      <div class="notification-icon">
+        <svg viewBox="0 0 24 24">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      </div>
+      <span class="notification-msg" id="toast-message">Item added to cart!</span>
+    </div>
+
+    <!-- Main JavaScript Logic (Vite bundler imports and executes this module) -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
